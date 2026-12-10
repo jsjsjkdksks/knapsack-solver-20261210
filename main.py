@@ -97,8 +97,9 @@ def dp_value(items, W, total_v, n):
 def pareto(items, W):
     # Frontier of (weight, value) Pareto-optimal pairs, sorted by weight,
     # values strictly increasing. Merge + prune per item.
-    # Sort items by weight ascending to keep frontier growth low.
-    items = sorted(items)
+    # Sort items by value density (value/weight) descending: high-density
+    # items first keeps the frontier smaller, so later merges stay cheap.
+    items = sorted(items, key=lambda iv: iv[1] / iv[0] if iv[0] else float('inf'), reverse=True)
     fw = [0]
     fv = [0]
     for w, v in items:
